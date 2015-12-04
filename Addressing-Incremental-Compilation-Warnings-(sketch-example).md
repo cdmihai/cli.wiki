@@ -8,4 +8,5 @@ Warning codes for project structures that are unsafe:
 
 - __[PATH probing]__: Resolving tool names from PATH is problematic. First, we cannot detect when PATH tools change (which would to trigger re-compilation of sources). Second, it adds machine specific dependencies which would cause the build to succeed on some machines and fail on others. Consider using Nuget packages instead of PATH resolved tools. Thus there would be no machine specific dependencies and we would be able track when Nuget packages change and therefore trigger re-compilation. 
 
-- __[Unknown Compiler]__: The known compilers (csc, vbc, fsc) are deterministic, which makes them safe for incremental builds. Other unknown compilers might be non-deterministic (e.g. Introduce timestamps or GUIDS for each invocation), and would thus be unsafe for incremental compilation. Consider using known compilers.
+- __[Unknown Compiler]__: csc, vbc, and fsc have known side effects (which files and directories they read, write, and what they are not reading/writing).
+We don’t know that of other tools. So we choose to be safe and disable incremental compilation for now. We are planning to enable specification of tool side effects in a future version, so that they can participate in incremental compilation as well.
